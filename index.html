@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fraction Adventure 20 Levels</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700;900&display=swap');
+*{box-sizing:border-box} body{margin:0;font-family:'Sarabun',sans-serif;background:linear-gradient(135deg,#60a5fa,#a78bfa,#f472b6,#fbbf24);min-height:100vh;display:flex;justify-content:center;align-items:center;color:#2d1b0f}
+.game{width:min(97vw,1280px);min-height:720px;background:rgba(255,255,255,.94);border:8px solid #6d28d9;border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.28);overflow:hidden}
+.header{background:linear-gradient(90deg,#f59e0b,#ef4444,#8b5cf6,#2563eb);color:white;padding:14px 22px;display:flex;justify-content:space-between;gap:14px;align-items:center;font-weight:900;font-size:22px;flex-wrap:wrap}
+.screen{padding:26px;text-align:center} .title{font-size:52px;color:#7c2d12;text-shadow:3px 3px #fde68a;margin:10px 0 4px} .subtitle{font-size:25px;margin-bottom:16px;font-weight:900;color:#4c1d95}
+.btn{border:0;border-radius:18px;padding:15px 25px;margin:9px;font-size:22px;font-weight:900;cursor:pointer;color:white;background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 8px 0 #166534;transition:.15s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(5px);box-shadow:0 3px 0 #166534}
+.option{display:block;width:min(760px,92%);margin:12px auto;background:linear-gradient(180deg,#38bdf8,#2563eb);box-shadow:0 8px 0 #1e40af}
+.option.wrong{background:linear-gradient(180deg,#fb7185,#be123c);box-shadow:0 8px 0 #9f1239} .option.correct{background:linear-gradient(180deg,#34d399,#047857);box-shadow:0 8px 0 #065f46}
+.card{background:#fff7ed;border:5px solid #f97316;border-radius:24px;padding:22px;margin:12px auto;max-width:950px} .level{font-size:32px;font-weight:900;color:#6d28d9}
+.question{font-size:34px;font-weight:900;margin:16px 0;line-height:1.35} .feedback{font-size:27px;font-weight:900;min-height:42px;margin-top:12px} .visual{font-size:78px;margin:10px 0;letter-spacing:6px}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:980px;margin:18px auto} .stage{border-radius:18px;background:#fde68a;border:4px solid #d97706;padding:13px 5px;font-weight:900;font-size:17px}
+.stage.done{background:#bbf7d0;border-color:#16a34a} .stage.current{background:#ddd6fe;border-color:#7c3aed;transform:scale(1.04)} .character{font-size:90px;animation:bounce 1.1s infinite alternate} @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.final{font-size:42px;color:#166534;font-weight:900} .badge{display:inline-block;padding:9px 15px;background:#fef3c7;border:4px solid #f59e0b;border-radius:999px;margin:5px;font-weight:900}
+.progress{height:24px;background:#e5e7eb;border-radius:99px;overflow:hidden;border:3px solid white;width:min(500px,90vw)} .bar{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);transition:.4s}
+.small{font-size:19px;color:#4b5563}
+
+/* ===== Mobile Responsive Upgrade ===== */
+html, body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+button, .btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+@media (max-width: 768px) {
+  body {
+    align-items: flex-start;
+    padding: 8px;
+    background: linear-gradient(160deg,#60a5fa,#c084fc,#f9a8d4);
+  }
+  .game {
+    width: 100%;
+    min-height: calc(100vh - 16px);
+    border-width: 4px;
+    border-radius: 20px;
+  }
+  .header {
+    font-size: 14px;
+    padding: 10px;
+    gap: 6px;
+    justify-content: center;
+  }
+  .progress {
+    width: 100%;
+    height: 18px;
+  }
+  .screen {
+    padding: 14px 10px 20px;
+  }
+  .title {
+    font-size: clamp(32px, 10vw, 44px);
+    line-height: 1.05;
+  }
+  .subtitle {
+    font-size: clamp(17px, 5vw, 22px);
+    line-height: 1.35;
+  }
+  .character {
+    font-size: 58px;
+  }
+  .card {
+    padding: 14px 10px;
+    border-width: 3px;
+    border-radius: 18px;
+    margin: 10px auto;
+  }
+  .level {
+    font-size: clamp(22px, 6vw, 28px);
+    line-height: 1.25;
+  }
+  .question {
+    font-size: clamp(22px, 6vw, 30px);
+    line-height: 1.35;
+    margin: 12px 0;
+  }
+  .visual {
+    font-size: clamp(44px, 14vw, 68px);
+    letter-spacing: 2px;
+    margin: 8px 0;
+  }
+  .btn {
+    width: 94%;
+    max-width: 520px;
+    min-height: 56px;
+    padding: 12px 14px;
+    margin: 8px auto;
+    font-size: clamp(18px, 5vw, 22px);
+    border-radius: 16px;
+    display: block;
+    box-shadow: 0 6px 0 #166534;
+  }
+  .option {
+    width: 96%;
+    min-height: 62px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .map {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin: 12px auto;
+  }
+  .stage {
+    font-size: 12px;
+    padding: 9px 3px;
+    border-width: 2px;
+    border-radius: 12px;
+  }
+  .badge {
+    font-size: 14px;
+    padding: 7px 10px;
+    border-width: 2px;
+  }
+  .feedback {
+    font-size: clamp(18px, 5vw, 24px);
+    line-height: 1.35;
+  }
+  .final {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+}
+@media (max-width: 420px) {
+  .header {
+    font-size: 13px;
+  }
+  .map {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stage {
+    font-size: 13px;
+  }
+  .card p {
+    font-size: 18px !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  body {
+    padding: 4px;
+  }
+  .game {
+    min-height: calc(100vh - 8px);
+  }
+  .screen {
+    padding: 8px;
+  }
+  .visual {
+    font-size: 42px;
+  }
+  .question {
+    font-size: 22px;
+    margin: 6px 0;
+  }
+  .btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    margin: 5px auto;
+    font-size: 18px;
+  }
+  .card {
+    padding: 9px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="game"><div class="header"><div>🎮 Fraction Adventure 20 Levels</div><div>📍 ข้อที่ <span id="round">0</span>/20</div><div>⭐ คะแนน: <span id="score">0</span></div><div class="progress"><div class="bar" id="bar"></div></div></div><div id="app" class="screen"></div></div>
+<script>
+const stages = [{"group": "Level 1: เริ่มต้น", "level": "ข้อ 1 รู้จักเศษส่วน", "visual": "🍕", "question": "พิซซ่าแบ่งเป็น 4 ส่วน กินไป 1 ส่วน เขียนเป็นเศษส่วนได้เท่าไร?", "options": ["1/4", "4/1", "1/2"], "answer": 0, "explain": "กินไป 1 ส่วน จากทั้งหมด 4 ส่วน จึงเป็น 1/4"}, {"group": "Level 1: เริ่มต้น", "level": "ข้อ 2 รู้จักเศษส่วน", "visual": "🍫", "question": "ช็อกโกแลตแบ่งเป็น 6 ส่วน ระบายสี 3 ส่วน คือเศษส่วนใด?", "options": ["3/6", "6/3", "2/6"], "answer": 0, "explain": "ระบายสี 3 ส่วน จากทั้งหมด 6 ส่วน จึงเป็น 3/6"}, {"group": "Level 1: เริ่มต้น", "level": "ข้อ 3 เศษส่วนแท้", "visual": "🍰", "question": "ข้อใดเป็นเศษส่วนแท้?", "options": ["3/5", "7/4", "8/8"], "answer": 0, "explain": "เศษส่วนแท้มีตัวเศษน้อยกว่าตัวส่วน"}, {"group": "Level 1: เริ่มต้น", "level": "ข้อ 4 เปรียบเทียบง่าย", "visual": "🥧", "question": "1/2 ___ 1/3 ควรเติมเครื่องหมายใด?", "options": [">", "<", "="], "answer": 0, "explain": "1/2 มากกว่า 1/3"}, {"group": "Level 2: ฝึกคิด", "level": "ข้อ 5 เศษส่วนเท่ากัน", "visual": "🔷", "question": "เศษส่วนใดมีค่าเท่ากับ 1/2?", "options": ["2/4", "2/3", "3/5"], "answer": 0, "explain": "1/2 คูณ 2 ทั้งเศษและส่วน จะได้ 2/4"}, {"group": "Level 2: ฝึกคิด", "level": "ข้อ 6 เศษส่วนเท่ากัน", "visual": "🟡", "question": "เศษส่วนใดมีค่าเท่ากับ 3/6?", "options": ["1/2", "2/3", "3/4"], "answer": 0, "explain": "3/6 ย่อส่วนได้เป็น 1/2"}, {"group": "Level 2: ฝึกคิด", "level": "ข้อ 7 เปรียบเทียบ", "visual": "🍪", "question": "3/8 ___ 5/8 ควรเติมเครื่องหมายใด?", "options": ["<", ">", "="], "answer": 0, "explain": "ตัวส่วนเท่ากัน เปรียบเทียบตัวเศษ 3 น้อยกว่า 5"}, {"group": "Level 2: ฝึกคิด", "level": "ข้อ 8 เรียงลำดับ", "visual": "📊", "question": "ข้อใดเรียงจากน้อยไปมากถูกต้อง?", "options": ["1/5, 2/5, 4/5", "4/5, 2/5, 1/5", "2/5, 1/5, 4/5"], "answer": 0, "explain": "ตัวส่วนเท่ากัน เรียงตามตัวเศษจากน้อยไปมาก"}, {"group": "Level 3: นักแก้โจทย์", "level": "ข้อ 9 บวกเศษส่วน", "visual": "💎", "question": "2/9 + 4/9 = ?", "options": ["6/9", "6/18", "2/9"], "answer": 0, "explain": "ตัวส่วนเท่ากัน บวกเฉพาะตัวเศษ 2+4=6"}, {"group": "Level 3: นักแก้โจทย์", "level": "ข้อ 10 ลบเศษส่วน", "visual": "🍫", "question": "8/12 - 3/12 = ?", "options": ["5/12", "11/12", "5/24"], "answer": 0, "explain": "ตัวส่วนเท่ากัน ลบเฉพาะตัวเศษ 8-3=5"}, {"group": "Level 3: นักแก้โจทย์", "level": "ข้อ 11 ย่อเศษส่วน", "visual": "✂️", "question": "8/12 ย่อส่วนอย่างต่ำได้เท่าไร?", "options": ["2/3", "4/6", "1/3"], "answer": 0, "explain": "หารด้วย 4 ทั้งเศษและส่วน จะได้ 2/3"}, {"group": "Level 3: นักแก้โจทย์", "level": "ข้อ 12 จำนวนคละ", "visual": "🍕🍕", "question": "1 เศษ 1/4 เขียนเป็นเศษเกินได้เท่าไร?", "options": ["5/4", "4/5", "1/5"], "answer": 0, "explain": "1 = 4/4 แล้วบวก 1/4 ได้ 5/4"}, {"group": "Level 4: ท้าทาย", "level": "ข้อ 13 เศษเกินเป็นจำนวนคละ", "visual": "🏆", "question": "7/3 เขียนเป็นจำนวนคละได้เท่าไร?", "options": ["2 เศษ 1/3", "1 เศษ 2/3", "3 เศษ 1/2"], "answer": 0, "explain": "7 หาร 3 ได้ 2 เหลือ 1 จึงเป็น 2 เศษ 1/3"}, {"group": "Level 4: ท้าทาย", "level": "ข้อ 14 บวกจำนวนคละ", "visual": "🧭", "question": "1 เศษ 1/5 + 2 เศษ 2/5 = ?", "options": ["3 เศษ 3/5", "2 เศษ 3/5", "4 เศษ 1/5"], "answer": 0, "explain": "จำนวนเต็ม 1+2=3 และเศษส่วน 1/5+2/5=3/5"}, {"group": "Level 4: ท้าทาย", "level": "ข้อ 15 ลบจำนวนคละ", "visual": "🔐", "question": "4 เศษ 5/8 - 2 เศษ 3/8 = ?", "options": ["2 เศษ 2/8", "1 เศษ 2/8", "2 เศษ 8/8"], "answer": 0, "explain": "จำนวนเต็ม 4-2=2 และ 5/8-3/8=2/8"}, {"group": "Level 4: ท้าทาย", "level": "ข้อ 16 โจทย์ปัญหา", "visual": "📚", "question": "มีริบบิ้น 6/10 เมตร ใช้ไป 2/10 เมตร เหลือเท่าไร?", "options": ["4/10 เมตร", "8/10 เมตร", "3/10 เมตร"], "answer": 0, "explain": "นำ 6/10 - 2/10 = 4/10 เมตร"}, {"group": "Level 5: ปรมาจารย์เศษส่วน", "level": "ข้อ 17 เปรียบเทียบต่างตัวส่วน", "visual": "🐉", "question": "2/3 ___ 3/5 ควรเติมเครื่องหมายใด?", "options": [">", "<", "="], "answer": 0, "explain": "2/3 = 10/15 และ 3/5 = 9/15 ดังนั้น 2/3 มากกว่า"}, {"group": "Level 5: ปรมาจารย์เศษส่วน", "level": "ข้อ 18 บวกต่างตัวส่วน", "visual": "🔥", "question": "1/2 + 1/4 = ?", "options": ["3/4", "2/6", "1/6"], "answer": 0, "explain": "ทำตัวส่วนให้เท่ากัน 1/2 = 2/4 แล้ว 2/4+1/4=3/4"}, {"group": "Level 5: ปรมาจารย์เศษส่วน", "level": "ข้อ 19 ลบต่างตัวส่วน", "visual": "⚔️", "question": "3/4 - 1/2 = ?", "options": ["1/4", "2/2", "2/4"], "answer": 0, "explain": "1/2 = 2/4 แล้ว 3/4-2/4=1/4"}, {"group": "Level 5: ปรมาจารย์เศษส่วน", "level": "ข้อ 20 ด่านสุดท้าย", "visual": "👑🐉💎", "question": "แม่มีเค้ก 2 ชิ้น แบ่งให้เพื่อนไป 3/4 ชิ้น เหลือเค้กเท่าไร?", "options": ["1 เศษ 1/4 ชิ้น", "1 เศษ 3/4 ชิ้น", "2 เศษ 3/4 ชิ้น"], "answer": 0, "explain": "2 = 1 เศษ 4/4 เมื่อลบ 3/4 จะเหลือ 1 เศษ 1/4 ชิ้น"}];
+let current=0, score=0, locked=false;
+function updateTop(){document.getElementById("score").textContent=score;document.getElementById("round").textContent=current;document.getElementById("bar").style.width=(current/stages.length*100)+"%";}
+function startScreen(){current=0;score=0;updateTop();document.getElementById("app").innerHTML=`<div class="character">🧒👧🧙‍♂️</div><h1 class="title">Fraction Adventure</h1><div class="subtitle">เกมเศษส่วน ป.5 แบบ 20 ข้อ เพิ่มระดับความยากตามเลเวล</div><div class="card"><p style="font-size:26px;font-weight:900">ภารกิจ: พิชิต 5 เลเวล รวม 20 ข้อ เพื่อเป็นปรมาจารย์เศษส่วน</p><span class="badge">Level 1 เริ่มต้น</span><span class="badge">Level 2 ฝึกคิด</span><span class="badge">Level 3 นักแก้โจทย์</span><span class="badge">Level 4 ท้าทาย</span><span class="badge">Level 5 ยากสุด</span></div><button class="btn" onclick="showMap()">เริ่มเกม 🚀</button>`;}
+function showMap(){updateTop();let html=`<h2 class="level">แผนที่ภารกิจเศษส่วน</h2><div class="map">`;stages.forEach((s,i)=>{html+=`<div class="stage ${i<current?'done':''} ${i===current?'current':''}">${i+1}<br>${i<current?'✅ ผ่านแล้ว':i===current?'▶️ ด่านนี้':'🔒 รอปลดล็อก'}</div>`;});html+=`</div><div class="card"><b>${current<stages.length?stages[current].group:'จบเกมแล้ว'}</b><br><span class="small">ระดับความยากจะเพิ่มขึ้นเมื่อผ่านเลเวล</span></div><button class="btn" onclick="showQuestion()">เล่นข้อต่อไป</button>`;document.getElementById("app").innerHTML=html;}
+function showQuestion(){locked=false;updateTop();const s=stages[current];document.getElementById("app").innerHTML=`<div class="card"><div class="level">${s.group}</div><div style="font-size:25px;font-weight:900;color:#b45309">${s.level}</div><div class="visual">${s.visual}</div><div class="question">${s.question}</div>${s.options.map((op,i)=>`<button id="op${i}" class="btn option" onclick="check(${i})">${String.fromCharCode(65+i)}. ${op}</button>`).join("")}<div id="feedback" class="feedback"></div></div>`;}
+function check(i){if(locked)return;locked=true;const s=stages[current];const fb=document.getElementById("feedback");if(i===s.answer){let bonus=current<4?50:current<8?75:current<12?100:current<16?125:150;score+=bonus;document.getElementById("op"+i).classList.add("correct");fb.style.color="#15803d";fb.innerHTML="✅ ถูกต้อง! "+s.explain+" +"+bonus+" คะแนน";}else{document.getElementById("op"+i).classList.add("wrong");document.getElementById("op"+s.answer).classList.add("correct");fb.style.color="#be123c";fb.innerHTML="❌ ยังไม่ถูก เฉลย: "+s.options[s.answer]+" | "+s.explain;}setTimeout(()=>{current++;updateTop();if(current>=stages.length)finalScreen();else showMap();},2300);}
+function finalScreen(){updateTop();let maxScore=2000;let percent=Math.round(score/maxScore*100);let rank=percent>=80?"ปรมาจารย์เศษส่วน 🏆":percent>=60?"นักผจญภัยเศษส่วน ⭐":"ผู้ฝึกฝนเศษส่วน 💪";document.getElementById("app").innerHTML=`<div class="character">🏆✨🎉</div><div class="final">จบภารกิจ 20 ข้อ!</div><h1 class="title">${rank}</h1><div class="card"><p style="font-size:34px;font-weight:900">คะแนนรวม: ${score} / ${maxScore}</p><p style="font-size:28px;font-weight:900">คิดเป็น ${percent}%</p><p style="font-size:24px">สรุปความรู้: รู้จักเศษส่วน เศษส่วนเท่ากัน การเปรียบเทียบ การบวก-ลบ เศษเกิน จำนวนคละ และโจทย์ปัญหา</p></div><button class="btn" onclick="startScreen()">เล่นอีกครั้ง 🔁</button>`;}
+startScreen();
+</script>
+</body></html>
